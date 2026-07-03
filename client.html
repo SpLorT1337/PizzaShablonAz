@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza App - Клиент</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="spinner-large"></div>
+            <p>Загрузка...</p>
+        </div>
+    </div>
+
+    <header class="top-app-bar">
+        <h1> Pizza App</h1>
+        <div class="header-actions">
+            <button class="icon-btn" onclick="showCart()">
+                <span class="material-icons">shopping_cart</span>
+            </button>
+            <button class="icon-btn" onclick="logout()">
+                <span class="material-icons">logout</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="content">
+        <div id="tab-news" class="tab-content active">
+            <div id="promotions-list" class="cards-list"></div>
+        </div>
+
+        <div id="tab-menu" class="tab-content">
+            <div id="menu-list" class="grid-list"></div>
+        </div>
+
+        <div id="tab-orders" class="tab-content">
+            <div id="orders-list" class="cards-list"></div>
+        </div>
+
+        <div id="tab-profile" class="tab-content">
+            <div id="profile-content"></div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('news')">
+            <span class="material-icons">newspaper</span>
+            <span>Новости</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('menu')">
+            <span class="material-icons">local_pizza</span>
+            <span>Меню</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('orders')">
+            <span class="material-icons">inventory_2</span>
+            <span>Заказы</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('profile')">
+            <span class="material-icons">person</span>
+            <span>Профиль</span>
+        </button>
+    </nav>
+
+    <div id="modal-overlay" class="modal-overlay hidden" onclick="closeAllModals()"></div>
+    
+    <div id="pizza-detail-modal" class="modal hidden" onclick="event.stopPropagation()">
+        <div class="modal-content">
+            <div id="pizza-detail-content"></div>
+            <button class="btn-primary" onclick="closeModal('pizza-detail-modal')">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="order-detail-modal" class="modal hidden" onclick="event.stopPropagation()">
+        <div class="modal-content">
+            <div id="order-detail-content"></div>
+            <button class="btn-primary" onclick="closeModal('order-detail-modal')">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="modal hidden" onclick="event.stopPropagation()">
+        <div class="modal-content">
+            <h2>Корзина</h2>
+            <div id="cart-content"></div>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="modal hidden" onclick="event.stopPropagation()">
+        <div class="modal-content">
+            <h2>Оформление заказа</h2>
+            <div id="checkout-content"></div>
+        </div>
+    </div>
+
+    <div id="add-address-modal" class="modal hidden" onclick="event.stopPropagation()">
+        <div class="modal-content">
+            <h2>Новый адрес</h2>
+            <form id="add-address-form" onsubmit="handleAddAddress(event)">
+                <input type="text" id="addr-name" placeholder="Название (Дом/Работа)" required>
+                <input type="text" id="addr-street" placeholder="Улица *" required>
+                <input type="text" id="addr-building" placeholder="Дом *" required>
+                <input type="text" id="addr-apartment" placeholder="Квартира">
+                <input type="text" id="addr-floor" placeholder="Этаж">
+                <input type="text" id="addr-entrance" placeholder="Подъезд">
+                <div class="modal-actions">
+                    <button type="button" class="btn-text" onclick="closeModal('add-address-modal')">Отмена</button>
+                    <button type="submit" class="btn-primary">Добавить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="edit-address-modal" class="modal hidden" onclick="event.stopPropagation()">
+        <div class="modal-content">
+            <h2>Редактировать адрес</h2>
+            <form id="edit-address-form" onsubmit="handleEditAddress(event)">
+                <input type="hidden" id="edit-addr-index">
+                <input type="text" id="edit-addr-name" placeholder="Название (Дом/Работа)" required>
+                <input type="text" id="edit-addr-street" placeholder="Улица *" required>
+                <input type="text" id="edit-addr-building" placeholder="Дом *" required>
+                <input type="text" id="edit-addr-apartment" placeholder="Квартира">
+                <input type="text" id="edit-addr-floor" placeholder="Этаж">
+                <input type="text" id="edit-addr-entrance" placeholder="Подъезд">
+                <div class="modal-actions">
+                    <button type="button" class="btn-text" onclick="closeModal('edit-address-modal')">Отмена</button>
+                    <button type="submit" class="btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="backend.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza App - Админ</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="spinner-large"></div>
+            <p>Загрузка...</p>
+        </div>
+    </div>
+
+    <header class="top-app-bar">
+        <h1>⚙️ Админка</h1>
+        <button class="icon-btn" onclick="logout()">
+            <span class="material-icons">logout</span>
+        </button>
+    </header>
+
+    <main class="content">
+        <div id="admin-content"></div>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchAdminTab('menu')">
+            <span class="material-icons">local_pizza</span>
+            <span>Меню</span>
+        </button>
+        <button class="nav-item" onclick="switchAdminTab('promotions')">
+            <span class="material-icons">newspaper</span>
+            <span>Новости/Акции</span>
+        </button>
+    </nav>
+
+    <button class="fab" onclick="showAddDialog()">
+        <span class="material-icons">add</span>
+    </button>
+
+    <div id="modal-overlay" class="modal-overlay hidden"></div>
+    
+    <div id="add-pizza-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Добавить пиццу</h2>
+            <form id="add-pizza-form" onsubmit="handleAddPizza(event)">
+                <input type="text" id="pizza-name" placeholder="Название" required>
+                <textarea id="pizza-description" placeholder="Описание" required></textarea>
+                <input type="number" id="pizza-price" placeholder="Цена" required>
+                <input type="number" id="pizza-weight" placeholder="Вес (г)" required>
+                <input type="text" id="pizza-ingredients" placeholder="Состав" required>
+                <input type="number" id="pizza-calories" placeholder="Калории (ккал)" required>
+                
+                <div class="file-input-wrapper">
+                    <input type="file" id="pizza-image" accept="image/*" onchange="previewImage(this, 'pizza-preview')">
+                    <label for="pizza-image" class="file-input-label">
+                        📷 Загрузить фото
+                    </label>
+                </div>
+                <img id="pizza-preview" class="image-preview hidden">
+                
+                <label class="checkbox-label">
+                    <input type="checkbox" id="pizza-is-promo"> Акция
+                </label>
+                <div class="modal-actions">
+                    <button type="button" class="btn-text" onclick="closeModal('add-pizza-modal')">Отмена</button>
+                    <button type="submit" class="btn-primary">Добавить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="edit-pizza-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Редактировать пиццу</h2>
+            <form id="edit-pizza-form" onsubmit="handleEditPizza(event)">
+                <input type="hidden" id="edit-pizza-id">
+                <input type="text" id="edit-pizza-name" placeholder="Название" required>
+                <textarea id="edit-pizza-description" placeholder="Описание" required></textarea>
+                <input type="number" id="edit-pizza-price" placeholder="Цена" required>
+                <input type="number" id="edit-pizza-weight" placeholder="Вес (г)" required>
+                <input type="text" id="edit-pizza-ingredients" placeholder="Состав" required>
+                <input type="number" id="edit-pizza-calories" placeholder="Калории (ккал)" required>
+                
+                <div class="file-input-wrapper">
+                    <input type="file" id="edit-pizza-image" accept="image/*" onchange="previewImage(this, 'edit-pizza-preview')">
+                    <label for="edit-pizza-image" class="file-input-label">
+                         Изменить фото
+                    </label>
+                </div>
+                <img id="edit-pizza-preview" class="image-preview hidden">
+                
+                <label class="checkbox-label">
+                    <input type="checkbox" id="edit-pizza-is-promo"> Акция
+                </label>
+                <div class="modal-actions">
+                    <button type="button" class="btn-text" onclick="closeModal('edit-pizza-modal')">Отмена</button>
+                    <button type="submit" class="btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="add-promotion-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Добавить акцию/новость</h2>
+            <form id="add-promotion-form" onsubmit="handleAddPromotion(event)">
+                <select id="promotion-type" onchange="togglePromoFields()">
+                    <option value="NEWS">📰 Новости</option>
+                    <option value="PROMO">🎁 Промокод</option>
+                </select>
+                <input type="text" id="promotion-title" placeholder="Название" required>
+                <textarea id="promotion-description" placeholder="Описание" required></textarea>
+                <div id="promo-code-fields" class="hidden">
+                    <input type="text" id="promotion-code" placeholder="Промокод">
+                    <input type="number" id="promotion-discount" placeholder="Скидка %">
+                </div>
+                
+                <div class="file-input-wrapper">
+                    <input type="file" id="promotion-image" accept="image/*" onchange="previewImage(this, 'promo-preview')">
+                    <label for="promotion-image" class="file-input-label">
+                        📷 Загрузить фото
+                    </label>
+                </div>
+                <img id="promo-preview" class="image-preview hidden">
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-text" onclick="closeModal('add-promotion-modal')">Отмена</button>
+                    <button type="submit" class="btn-primary">Добавить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="edit-promotion-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Редактировать акцию</h2>
+            <form id="edit-promotion-form" onsubmit="handleEditPromotion(event)">
+                <input type="hidden" id="edit-promotion-id">
+                <select id="edit-promotion-type" onchange="toggleEditPromoFields()">
+                    <option value="NEWS">📰 Новости</option>
+                    <option value="PROMO">🎁 Промокод</option>
+                </select>
+                <input type="text" id="edit-promotion-title" placeholder="Название" required>
+                <textarea id="edit-promotion-description" placeholder="Описание" required></textarea>
+                <div id="edit-promo-code-fields" class="hidden">
+                    <input type="text" id="edit-promotion-code" placeholder="Промокод">
+                    <input type="number" id="edit-promotion-discount" placeholder="Скидка %">
+                </div>
+                
+                <div class="file-input-wrapper">
+                    <input type="file" id="edit-promotion-image" accept="image/*" onchange="previewImage(this, 'edit-promo-preview')">
+                    <label for="edit-promotion-image" class="file-input-label">
+                        📷 Изменить фото
+                    </label>
+                </div>
+                <img id="edit-promo-preview" class="image-preview hidden">
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-text" onclick="closeModal('edit-promotion-modal')">Отмена</button>
+                    <button type="submit" class="btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="backend.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza App - Вход</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-header">
+            <span class="pizza-icon"></span>
+            <h1>Pizza App</h1>
+        </div>
+        
+        <div class="role-selector">
+            <p>Войти как:</p>
+            <div class="role-buttons">
+                <button class="role-btn active" data-role="client" onclick="selectRole('client')">👤 Клиент</button>
+                <button class="role-btn" data-role="operator" onclick="selectRole('operator')">🎧 Оператор</button>
+                <button class="role-btn" data-role="admin" onclick="selectRole('admin')">⚙️ Админ</button>
+            </div>
+        </div>
+        
+        <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <input type="text" id="login-email" placeholder="Логин" required autocomplete="off">
+            </div>
+            <div class="form-group">
+                <input type="password" id="login-password" placeholder="Пароль" required>
+            </div>
+            
+            <div id="signup-fields" class="hidden">
+                <div class="form-group">
+                    <input type="text" id="signup-name" placeholder="Имя">
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="signup-phone" placeholder="Телефон">
+                </div>
+            </div>
+            
+            <div id="error-message" class="error-message hidden"></div>
+            
+            <button type="submit" class="btn-primary" id="login-btn">Войти</button>
+            
+            <button type="button" class="btn-text" onclick="toggleAuthMode()">
+                Нет аккаунта? Зарегистрироваться
+            </button>
+        </form>
+        
+        <div class="test-accounts">
+            <h4>Тестовые аккаунты:</h4>
+            <p>👤 Клиент: client1 / client123</p>
+            <p>🎧 Оператор: operator1 / operator123</p>
+            <p>⚙️ Админ: admin / admin123</p>
+        </div>
+    </div>
+    
+    <script src="backend.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
